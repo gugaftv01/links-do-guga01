@@ -39,7 +39,7 @@ Se não tiver arte, use `icone:` no lugar de `imagem:` e o link vira um botão.
 
 1. No GitHub, abra **Settings → Pages**.
 2. Em *Source*, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
-3. Em ~1 minuto a página fica em `https://links.guga-sites.com.br/` (domínio no arquivo `CNAME`).
+3. Em ~1 minuto a página fica em `https://gugaftv01.github.io/links-do-guga01/`.
 4. Coloque esse endereço na bio do Instagram.
 
 ## Estrutura
