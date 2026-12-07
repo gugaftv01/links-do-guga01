@@ -37,7 +37,7 @@ Se não tiver arte, use `icone:` no lugar de `imagem:` e o link vira um botão.
 
 ## Firebase: alterações ao vivo em todos os aparelhos
 
-A página lê os links do **Realtime Database do projeto `guga-ftv`**, no caminho **`/links`**
+A página lê os links do **Realtime Database do projeto `links-do-guga`**, no caminho **`/links`**
 (configuração em `firebase-config.js`). Qualquer alteração ali aparece na hora em todos os
 celulares com a página aberta, sem publicar nada no GitHub.
 
@@ -45,20 +45,24 @@ celulares com a página aberta, sem publicar nada no GitHub.
 - Cada aparelho guarda a última versão recebida, então abre rápido mesmo antes de conectar.
 - Para esconder um link sem apagar, acrescente `oculto: true` nele.
 
-### Regras do banco (uma vez só)
-No console do Firebase → **Realtime Database → Regras**, acrescente dentro de `"rules"`,
-ao lado de `"chaveamento"`:
+### Regras do banco
+Realtime Database → **Regras**:
 
 ```json
-"links": {
-  ".read": true,
-  ".write": "auth != null && (auth.uid === 'avff5wdGl1RyJRldSsifL7SvVOa2' || auth.uid === 'gftmX0dZAkN9gXNe5Cpahlyr1lF2')"
-},
+{
+  "rules": {
+    "links": { ".read": true, ".write": false }
+  }
+}
 ```
 
+Qualquer pessoa pode ler os links; ninguém escreve pela internet. Pelo console do Firebase
+você continua editando normalmente (o console não passa pelas regras). Quando existir um
+painel de admin, a regra de escrita libera só a sua conta.
+
 ### Dados iniciais
-`firebase-links.json` tem os links atuais prontos para importar **no nó `/links`**
-(nunca na raiz do banco: importar na raiz apaga o Chaveamento).
+`firebase-links.json` tem os links atuais. No Realtime Database → **Dados**: crie a chave
+`links`, entre nela e use **⋮ → Importar JSON**.
 
 ## Publicar grátis (GitHub Pages)
 
@@ -72,7 +76,7 @@ ao lado de `"chaveamento"`:
 ```
 index.html      página
 links.js            links padrão (usados se o Firebase estiver vazio)
-firebase-config.js  conexão com o Firebase (projeto guga-ftv, caminho /links)
+firebase-config.js  conexão com o Firebase (projeto links-do-guga, caminho /links)
 firebase-links.json links atuais para importar no Firebase
 style.css       visual
 script.js       monta a página a partir do links.js
