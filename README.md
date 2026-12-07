@@ -19,8 +19,21 @@ Você só precisa mexer em **`links.js`**:
 Use qualquer ícone gratuito do Font Awesome 6: https://fontawesome.com/search?o=r&m=free
 Copie o nome da classe, por exemplo `fa-brands fa-instagram` ou `fa-solid fa-book`.
 
-### Card com imagem (banner)
-Troque `icone` por `imagem: "img/meu-banner.webp"` para o card mostrar uma arte no lugar do ícone.
+### Banners (estilo página do Rodrigo Silva)
+Cada site aparece como um banner em `img/` (1200 × 500, `.webp`). Para um site novo, crie a arte
+nesse tamanho (Canva serve), salve em `img/` e adicione no `links.js` com `imagem: "img/nome.webp"`.
+Se não tiver arte, use `icone:` no lugar de `imagem:` e o link vira um botão.
+
+### Sites na página hoje
+| Site | Endereço |
+|---|---|
+| AcessRun | https://acessrun.guga-sites.com.br/ |
+| Chaveamento (futevôlei) | https://chaveamento.guga-sites.com.br/ |
+| IASD Primavera | https://iasdprimavera.guga-sites.com.br/ |
+| Jander Venâncio | https://jandervenanciocorretorimobiliario.guga-sites.com.br/ |
+| Chá Rifa | https://rifa-gugaftv.web.app/ |
+| Liturgia | https://gugaftv01.github.io/LITURGIA_IGREJA/ |
+| Dinâmicas Bíblicas | https://gugaftv01.github.io/DINAMICA_IGREJA/ |
 
 ## Publicar grátis (GitHub Pages)
 

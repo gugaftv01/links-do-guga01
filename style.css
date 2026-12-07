@@ -161,8 +161,8 @@ h1 .fa-circle-check { color: #3ea6ff; font-size: 18px; margin-left: 4px; }
 
 /* Card com imagem (banner) */
 .link.banner { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; gap: 0; }
-.link.banner img { width: 100%; display: block; aspect-ratio: 16 / 7; object-fit: cover; }
-.link.banner .rodape-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+.link.banner img { width: 100%; height: auto; display: block; aspect-ratio: 12 / 5; object-fit: cover; }
+.secao .lista:has(.banner) { gap: 14px; }
 
 .selo {
   position: absolute;

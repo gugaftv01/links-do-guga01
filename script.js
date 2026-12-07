@@ -49,10 +49,16 @@
     const selo = item.selo ? el("span", { class: "selo", text: item.selo }) : null;
 
     if (item.imagem) {
+      // Card só com a arte (igual à página do Rodrigo Silva). O texto fica no alt.
       return el("a", attrs, [
         selo,
-        el("img", { src: item.imagem, alt: item.titulo, loading: "lazy" }),
-        el("span", { class: "rodape-banner" }, [texto, seta]),
+        el("img", {
+          src: item.imagem,
+          alt: item.descricao ? `${item.titulo}: ${item.descricao}` : item.titulo,
+          loading: "lazy",
+          width: 1200,
+          height: 500,
+        }),
       ]);
     }
 
@@ -108,7 +114,7 @@
       c.style.animationDelay = `${(atraso += 40)}ms`;
       lista.append(c);
     }
-    $("secoes").append(el("section", { class: "secao" }, [el("h2", { text: s.titulo }), lista]));
+    $("secoes").append(el("section", { class: "secao" }, [s.titulo ? el("h2", { text: s.titulo }) : null, lista]));
   }
 
   $("rodape").textContent = cfg.rodape || "";
