@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Links do Guga</title>
+  <meta name="description" content="Todos os links do Guga em um só lugar.">
+  <meta name="theme-color" content="#0b0b12">
+  <meta property="og:title" content="Links do Guga">
+  <meta property="og:description" content="Todos os links do Guga em um só lugar.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="perfil">
+      <div class="avatar" id="avatar"></div>
+      <h1 id="nome"></h1>
+      <p class="usuario" id="usuario"></p>
+      <p class="bio" id="bio"></p>
+      <nav class="redes" id="redes" aria-label="Redes sociais"></nav>
+    </header>
+
+    <section class="destaques" id="destaques" aria-label="Destaques"></section>
+    <div id="secoes"></div>
+
+    <footer class="rodape">
+      <button class="compartilhar" id="compartilhar" type="button">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar esta página
+      </button>
+      <p id="rodape"></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="links.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
