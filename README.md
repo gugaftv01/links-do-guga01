@@ -35,6 +35,31 @@ Se não tiver arte, use `icone:` no lugar de `imagem:` e o link vira um botão.
 | Liturgia | https://gugaftv01.github.io/LITURGIA_IGREJA/ |
 | Dinâmicas Bíblicas | https://gugaftv01.github.io/DINAMICA_IGREJA/ |
 
+## Firebase: alterações ao vivo em todos os aparelhos
+
+A página lê os links do **Realtime Database do projeto `guga-ftv`**, no caminho **`/links`**
+(configuração em `firebase-config.js`). Qualquer alteração ali aparece na hora em todos os
+celulares com a página aberta, sem publicar nada no GitHub.
+
+- Se `/links` estiver vazio ou o Firebase não carregar, a página usa o `links.js`.
+- Cada aparelho guarda a última versão recebida, então abre rápido mesmo antes de conectar.
+- Para esconder um link sem apagar, acrescente `oculto: true` nele.
+
+### Regras do banco (uma vez só)
+No console do Firebase → **Realtime Database → Regras**, acrescente dentro de `"rules"`,
+ao lado de `"chaveamento"`:
+
+```json
+"links": {
+  ".read": true,
+  ".write": "auth != null && (auth.uid === 'avff5wdGl1RyJRldSsifL7SvVOa2' || auth.uid === 'gftmX0dZAkN9gXNe5Cpahlyr1lF2')"
+},
+```
+
+### Dados iniciais
+`firebase-links.json` tem os links atuais prontos para importar **no nó `/links`**
+(nunca na raiz do banco: importar na raiz apaga o Chaveamento).
+
 ## Publicar grátis (GitHub Pages)
 
 1. No GitHub, abra **Settings → Pages**.
@@ -46,7 +71,9 @@ Se não tiver arte, use `icone:` no lugar de `imagem:` e o link vira um botão.
 
 ```
 index.html      página
-links.js        ← seus links (edite aqui)
+links.js            links padrão (usados se o Firebase estiver vazio)
+firebase-config.js  conexão com o Firebase (projeto guga-ftv, caminho /links)
+firebase-links.json links atuais para importar no Firebase
 style.css       visual
 script.js       monta a página a partir do links.js
 img/            fotos e banners

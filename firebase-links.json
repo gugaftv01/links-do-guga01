@@ -1,0 +1,79 @@
+{
+  "perfil": {
+    "nome": "Guga",
+    "usuario": "guga-sites.com.br",
+    "bio": "Sites e apps que eu criei. Toque em um para acessar 👇",
+    "foto": "",
+    "verificado": false
+  },
+  "corDestaque": "#7c5cff",
+  "utm": {
+    "ativo": true,
+    "source": "instagram",
+    "medium": "bio"
+  },
+  "redes": [
+    {
+      "nome": "GitHub",
+      "icone": "fa-brands fa-github",
+      "url": "https://github.com/gugaftv01"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "",
+      "links": [
+        {
+          "titulo": "AcessRun",
+          "descricao": "Corrida inclusiva: treinos, rotas acessíveis e provas com categoria PCD",
+          "imagem": "img/acessrun.webp",
+          "url": "https://acessrun.guga-sites.com.br/",
+          "campanha": "acessrun"
+        },
+        {
+          "titulo": "Chaveamento de futevôlei",
+          "descricao": "Chaves e jogos dos campeonatos ao vivo",
+          "imagem": "img/chaveamento.webp",
+          "url": "https://chaveamento.guga-sites.com.br/",
+          "campanha": "chaveamento"
+        },
+        {
+          "titulo": "IASD Primavera",
+          "descricao": "Site da Igreja Adventista do Primavera",
+          "imagem": "img/iasd.webp",
+          "url": "https://iasdprimavera.guga-sites.com.br/",
+          "campanha": "iasd-primavera"
+        },
+        {
+          "titulo": "Jander Venâncio, corretor de imóveis",
+          "descricao": "Imóveis à venda e atendimento no WhatsApp",
+          "imagem": "img/jander.webp",
+          "url": "https://jandervenanciocorretorimobiliario.guga-sites.com.br/",
+          "campanha": "jander"
+        },
+        {
+          "titulo": "Chá Rifa de Casa Nova: Marcela & V.Gustavo",
+          "descricao": "Escolha seu número da sorte",
+          "imagem": "img/rifa.webp",
+          "url": "https://rifa-gugaftv.web.app/",
+          "campanha": "rifa"
+        },
+        {
+          "titulo": "Liturgia",
+          "descricao": "Programação do culto, momento a momento",
+          "imagem": "img/liturgia.webp",
+          "url": "https://gugaftv01.github.io/LITURGIA_IGREJA/",
+          "campanha": "liturgia"
+        },
+        {
+          "titulo": "Dinâmicas Bíblicas",
+          "descricao": "7 dinâmicas para jogar com a igreja no telão",
+          "imagem": "img/dinamica.webp",
+          "url": "https://gugaftv01.github.io/DINAMICA_IGREJA/",
+          "campanha": "dinamica"
+        }
+      ]
+    }
+  ],
+  "rodape": "Feito por Guga · guga-sites.com.br"
+}
