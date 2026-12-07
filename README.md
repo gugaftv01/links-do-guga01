@@ -61,8 +61,9 @@ você continua editando normalmente (o console não passa pelas regras). Quando 
 painel de admin, a regra de escrita libera só a sua conta.
 
 ### Dados iniciais
-`firebase-links.json` tem os links atuais. No Realtime Database → **Dados**: crie a chave
-`links`, entre nela e use **⋮ → Importar JSON**.
+`firebase-links.json` tem os links atuais. No Realtime Database → **Dados**, na raiz,
+use **⋮ → Importar JSON**. (Importar na raiz substitui tudo o que houver no banco, por isso
+só faça isso no banco do projeto `links-do-guga`, que é só desta página.)
 
 ## Publicar grátis (GitHub Pages)
 
@@ -77,7 +78,7 @@ painel de admin, a regra de escrita libera só a sua conta.
 index.html      página
 links.js            links padrão (usados se o Firebase estiver vazio)
 firebase-config.js  conexão com o Firebase (projeto links-do-guga, caminho /links)
-firebase-links.json links atuais para importar no Firebase
+firebase-links.json links atuais para importar na raiz do banco links-do-guga
 style.css       visual
 script.js       monta a página a partir do links.js
 img/            fotos e banners
