@@ -19,6 +19,22 @@
 
   const icon = (cls) => el("i", { class: cls, "aria-hidden": "true" });
 
+  // Só aceita endereços seguros vindos do links.js ou do Firebase:
+  // links em http(s), mailto: e tel:; imagens em http(s) ou arquivos do próprio site.
+  // Bloqueia javascript:, data: e outros esquemas que poderiam rodar código.
+  function urlSegura(url, esquemas) {
+    if (typeof url !== "string" || !url.trim()) return null;
+    try {
+      const u = new URL(url.trim(), location.href);
+      return esquemas.includes(u.protocol) ? url.trim() : null;
+    } catch {
+      return null;
+    }
+  }
+  const linkSeguro = (url) => urlSegura(url, ["https:", "http:", "mailto:", "tel:"]) || "#";
+  const imagemSegura = (url) => urlSegura(url, ["https:", "http:"]);
+  const corSegura = (c) => (typeof c === "string" && /^#[0-9a-f]{3,8}$/i.test(c.trim()) ? c.trim() : "#7c5cff");
+
   // Acrescenta UTMs (sem sobrescrever as que já existirem). Não mexe em mailto:/tel:.
   function comUtm(url, campanha) {
     if (!cfg.utm || !cfg.utm.ativo || !/^https?:\/\//i.test(url)) return url;
@@ -34,12 +50,14 @@
   }
 
   function card(item, extraClass = "") {
-    const externo = /^https?:\/\//i.test(item.url);
+    const url = linkSeguro(item.url);
+    const imagem = imagemSegura(item.imagem);
+    const externo = /^https?:\/\//i.test(url);
     const attrs = {
-      class: ("link " + extraClass + (item.imagem ? " banner" : "")).trim(),
-      href: comUtm(item.url, item.campanha),
+      class: ("link " + extraClass + (imagem ? " banner" : "")).trim(),
+      href: comUtm(url, item.campanha),
       target: externo ? "_blank" : null,
-      rel: externo ? "noopener" : null,
+      rel: externo ? "noopener noreferrer" : null,
     };
 
     const texto = el("span", { class: "texto" }, [
@@ -49,12 +67,12 @@
     const seta = el("span", { class: "seta" }, icon("fa-solid fa-arrow-right"));
     const selo = item.selo ? el("span", { class: "selo", text: item.selo }) : null;
 
-    if (item.imagem) {
+    if (imagem) {
       // Card só com a arte (igual à página do Rodrigo Silva). O texto fica no alt.
       return el("a", attrs, [
         selo,
         el("img", {
-          src: item.imagem,
+          src: imagem,
           alt: item.descricao ? `${item.titulo}: ${item.descricao}` : item.titulo,
           loading: "lazy",
           width: 1200,
@@ -87,14 +105,15 @@
     for (const id of ["avatar", "nome", "redes", "destaques", "secoes"]) $(id).replaceChildren();
 
     // Cor de destaque
-    document.documentElement.style.setProperty("--accent", cfg.corDestaque || "#7c5cff");
+    document.documentElement.style.setProperty("--accent", corSegura(cfg.corDestaque));
 
     // Perfil
     const p = cfg.perfil || {};
     document.title = p.nome ? `Links do ${p.nome}` : document.title;
     const avatar = $("avatar");
-    if (p.foto) {
-      avatar.append(el("img", { src: p.foto, alt: `Foto de ${p.nome || "perfil"}` }));
+    const foto = imagemSegura(p.foto);
+    if (foto) {
+      avatar.append(el("img", { src: foto, alt: `Foto de ${p.nome || "perfil"}` }));
     } else {
       const iniciais = (p.nome || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
       avatar.append(el("span", { text: iniciais, "aria-hidden": "true" }));
@@ -106,14 +125,15 @@
 
     // Redes
     for (const r of lista(cfg.redes)) {
-      const externo = /^https?:\/\//i.test(r.url);
+      const url = linkSeguro(r.url);
+      const externo = /^https?:\/\//i.test(url);
       $("redes").append(
         el("a", {
-          href: comUtm(r.url),
+          href: comUtm(url),
           "aria-label": r.nome,
           title: r.nome,
           target: externo ? "_blank" : null,
-          rel: externo ? "noopener" : null,
+          rel: externo ? "noopener noreferrer" : null,
         }, icon(r.icone))
       );
     }
@@ -146,9 +166,18 @@
   render(inicial);
 
   // 2) Depois liga no Firebase e atualiza ao vivo em todos os aparelhos.
+  // Impressão digital (SRI) das bibliotecas do Firebase 10.12.2: se o arquivo
+  // vier diferente do original, o navegador não roda e a página usa o links.js.
+  // Ao trocar a versão do Firebase, troque também estes códigos.
+  const SRI = {
+    "firebase-app-compat.js": "sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9",
+    "firebase-database-compat.js": "sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5",
+  };
   function carregarScript(src) {
     return new Promise((ok, erro) => {
       const s = document.createElement("script");
+      const hash = SRI[src.split("/").pop()];
+      if (hash) { s.integrity = hash; s.crossOrigin = "anonymous"; }
       s.src = src;
       s.onload = ok;
       s.onerror = erro;
